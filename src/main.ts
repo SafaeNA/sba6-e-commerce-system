@@ -4,7 +4,7 @@ import * as discountAmount from "./utils/discountCalculator.js";
 import * as taxAmount from "./utils/taxCalculator.js";
 import { handleError } from "./utils/errorHandler.js";
 
-async function main() {
+export async function main() {
   // Step 1: Fetch the API data and wait for the response
   const products = await apiResponse.fetchProducts();
 
@@ -17,7 +17,6 @@ async function main() {
       product.discountPercentage,
       product.category,
     );
-    console.log("did I reach here 1:");
     // Step 4: Calculate the dollar amount saved
     const savedPriceAmount = discountAmount.calculateDiscount(
       product.price,
