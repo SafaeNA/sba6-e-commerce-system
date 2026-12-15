@@ -1,7 +1,6 @@
-
 // function returns the tax amount in dollars
-//Apply a default standard tax rate of 4.75% to each product;
-// however, products with a category of “groceries” should only be taxed at 3%
+//There is a default standard tax rate of 4.75% to each product;
+//Products with a category of “groceries” should only be taxed at 3%
 let taxAmount;
 export function calculateTax(
   price: number,

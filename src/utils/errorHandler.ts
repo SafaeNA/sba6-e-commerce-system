@@ -1,4 +1,4 @@
-// Implement a custom error class and functions to handle different types of errors gracefully.
+// This is a custom error class and functions to handle different types of errors gracefully.
 
 export class APIError extends Error {
   constructor(message: string) {

@@ -1,5 +1,5 @@
-//Create API requests using async/await and Promises.
-//Implement functions to fetch product data and handle errors using try/catch.
+//API request using async/await and Promises.
+//This is a function to fetch product data and handle errors using try/catch.
 
 import * as handleError from "../utils/errorHandler.js";
 
