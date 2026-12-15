@@ -5,7 +5,14 @@ import * as handleError from "../utils/errorHandler.js";
 
 const url = "https://dummyjson.com/products?limit=3";
 
-export async function fetchProducts() {
+export interface ProductData {
+  title: string;
+  price: number;
+  discountPercentage: number;
+  category: string;
+}
+
+export async function fetchProducts(): Promise<ProductData[]> {
   try {
     // Send the API request and handle network failures
     const response = await fetch(url).catch(() => {
@@ -24,7 +31,7 @@ export async function fetchProducts() {
     const data = await response.json();
 
     // Access the products array
-    const products = data.products;
+    const products: ProductData[] = data.products;
 
     // Create and return a new array
     return products.map((product) => {
