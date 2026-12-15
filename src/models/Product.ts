@@ -1,21 +1,27 @@
-import * as apiResponse from '../services/apiService.js';
+// Product Base Class (Product.ts):
+// Define a Product class that includes the appropriate properties based on data provided in the API response.
+// Include methods displayDetails() and getPriceWithDiscount(), and implement them appropriately based on the provided data.
 
-class Product {
+export class Product {
   title: string;
   price: number;
   discountPercentage: number;
+  category: string;
 
   // Constructor
-  constructor(title: string, price: number, discountPercentage: number) {
+  constructor(title: string, price: number, discountPercentage: number, category:string) {
     this.title = title;
     this.price = price;
     this.discountPercentage = discountPercentage;
+    this.category = category;
+
   }
 
   displayDetails(): string {
-    return `${this.title} costs $${this.price} and it has ${this.discountPercentage} percentage discount.`;
+    return `This is ${this.title} in ${this.category} category, costs $${this.price}, and it has ${this.discountPercentage}% discount.`;
   }
-
+//getDiscountPercentage(): number
+//discountedPercentage
   getPriceWithDiscount(): number{
     const discountedPrice = this.price - (this.price * this.discountPercentage / 100) 
     return Number(discountedPrice.toFixed(2))
@@ -23,26 +29,4 @@ class Product {
  
 }
 
-// Retrieve products from the API
-apiResponse.fetchProducts()
-  .then(products => {
-    products.forEach(product => {
-
-      const title = product.title;
-      const price = product.price;
-      const discountPercentage = product.discountPercentage;
-
-      // Create an instance of the Product class
-      const apiProduct = new Product(title, price, discountPercentage);
-
-      // Invoke class methods
-      console.log("API product detail:", apiProduct.displayDetails());
-      console.log("Price with discount: $", apiProduct.getPriceWithDiscount().toFixed(2));
-      
-
-    });
-  })
-  .catch(error => {
-    console.error("Error:", error.message);
-  });
 

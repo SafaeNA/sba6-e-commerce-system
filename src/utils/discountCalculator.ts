@@ -1,47 +1,21 @@
-import * as apiResponse from '../services/apiService.js';
+import * as apiResponse from "../services/apiService.js";
 
-class Product {
-  title: string;
-  price: number;
-  discountPercentage: number;
+// Discount Calculator Module (discountCalculator.ts):
+// Create a calculateDiscount() function to handle discount calculations for products.
+// This function should return the dollar amount that a product is discounted by.
+// For example, if a product costs $100 and has a 10% discount, the function should return $10.
 
-  // Constructor
-  constructor(title: string, price: number, discountPercentage: number) {
-    this.title = title;
-    this.price = price;
-    this.discountPercentage = discountPercentage;
-  }
+//function returns the dollar amount saved.
+export function calculateDiscount(price: number, discountPercentage: number): number {
+  //get dicountedPercentage from API
+  const discountAmount = discountPercentage / 100;
+  //convert % to $ amount
+  //1- % --> number/100
+  //2-
 
-  // Display product details
-  displayDetails(): string {
-    return `${this.title} costs $${this.price} and has a ${this.discountPercentage}% discount.`;
-  }
+  // use that number * productPrice --> this will give us the dollar amount saved
+  const amountSaved = discountAmount * price;
 
-  // Calculate price after discount
-  getPriceWithDiscount(): number {
-    return this.price - (this.price * this.discountPercentage / 100);
-  }
+  // Round to two decimal places and return a number
+  return Number(amountSaved.toFixed(2));
 }
-
-// Retrieve products from the API
-apiResponse.fetchProducts()
-  .then(products => {
-    products.forEach(product => {
-
-      const title = product.title;
-      const price = product.price;
-      const discountPercentage = product.discountPercentage;
-
-      // Create an instance of the Product class
-      const apiProduct = new Product(title, price, discountPercentage);
-
-      // Invoke class methods
-      console.log(apiProduct.displayDetails());
-      console.log("Price with discount: $", apiProduct.getPriceWithDiscount().toFixed(2));
-      console.log("-------------------------");
-
-    });
-  })
-  .catch(error => {
-    console.error("Error:", error.message);
-  });
