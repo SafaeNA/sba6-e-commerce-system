@@ -1,7 +1,43 @@
-//I declared let taxAmount inside the if statement and wasn't able to access it when I called the return statemnet. This told me teh impotance of global variable vs block variable
+# E-commerce Product Management System
 
-I called the API inside the product file, i notivced that I will create redundant work since I needed those json object result in other function filea as well //
-// category was returning undefined here even it's getting return from API
- ==> I found the issue, I added print statement for each instance of the product class in main.ts and find out that category was returneing undefined. I renamed the product istance product.category it was not maching the calss constructor
+## Overview
+A TypeScript-based application that fetches product data from the DummyJSON API, calculates discounts and taxes, and displays product information.
 
- I noticed that tax should be calculated after discount is taken, so I need to re-write my tax function
+This project demonstrates TypeScript, object-oriented programming, asynchronous operations, API integration, and custom error handling.
+
+## Features
+- Fetch product data using async/await.
+- Create product instances using classes.
+- Calculate discount amounts and discounted prices.
+- Apply a standard tax rate of 4.75% and a grocery tax rate of 3%.
+- Handle API, network, and general errors.
+
+## Technologies Used
+- TypeScript
+- JavaScript
+- Node.js
+- npm
+- DummyJSON API
+
+## Installation and Usage
+
+Install dependencies:
+```bash
+npm install
+```
+
+Compile TypeScript:
+```bash
+npx tsc
+```
+
+Run the application:
+```bash
+node dist/main.js
+```
+
+## API
+[DummyJSON Products API](https://dummyjson.com/docs/products)
+
+## Reflection
+[Project Reflection](./REFLECTION.md)
