@@ -1,20 +1,25 @@
 //Create API requests using async/await and Promises.
 //Implement functions to fetch product data and handle errors using try/catch.
 
+import * as handleError from "../utils/errorHandler.js";
 
 const url = "https://dummyjson.com/products?limit=3";
 
 export async function fetchProducts() {
   try {
+    // Send the API request and handle network failures
+    const response = await fetch(url).catch(() => {
+      throw new handleError.NetworkError(
+        "Unable to connect to the server. Please check your internet connection.",
+      );
+    });
 
-    // Send the API request and wait for the response
-    const response = await fetch(url);
-
-    // Check if the response is successful
+    // Check if the API response is successful
     if (!response.ok) {
-      throw new Error("Something went wrong when connecting to this API!");
+      throw new handleError.APIError(
+        `API request failed. Status code: ${response.status}`,
+      );
     }
-
     // Wait for the response to be converted to JSON
     const data = await response.json();
 
@@ -37,12 +42,10 @@ export async function fetchProducts() {
         title: title,
         price: price,
         discountPercentage: discountPercentage,
-        category: productCategory
+        category: productCategory,
       };
     });
-
   } catch (error) {
-    console.error("Error: ", error);
     throw error;
   }
 }

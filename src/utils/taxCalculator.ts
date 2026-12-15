@@ -1,4 +1,3 @@
-import * as discountAmount from "./discountCalculator.js";
 
 // function returns the tax amount in dollars
 //Apply a default standard tax rate of 4.75% to each product;

@@ -8,6 +8,7 @@ import  * as apiResponse from './services/apiService.js';
 import * as productDetails from './models/Product.js';
 import * as discountAmount from './utils/discountCalculator.js';
 import * as taxAmount from './utils/taxCalculator.js';
+import { handleError } from "./utils/errorHandler.js";
 
 async function main() {
 
@@ -45,4 +46,4 @@ async function main() {
 }
 
 // Start the application
-main().catch(error => console.error(error));
+main().catch(error => handleError(error));
